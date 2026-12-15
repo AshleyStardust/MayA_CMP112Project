@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyBullet : MonoBehaviour
 {
     public float lifeTime = 3f;
+    public GameObject[] ExplosionPrefab = new GameObject[10];
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,7 +22,9 @@ public class EnemyBullet : MonoBehaviour
         Destroy(gameObject);
         if (other.gameObject.CompareTag("Player"))
         {
+            int randomExplosion = Random.Range(0, ExplosionPrefab.Length);
             Destroy(other.gameObject);
+            Instantiate(ExplosionPrefab[randomExplosion], transform.position, transform.rotation);
         }
     }
 }

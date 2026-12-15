@@ -1,48 +1,70 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 
 public class EnemyController : MonoBehaviour
 {
     public GameObject EnemyBulletPrefab;
     public float bulletSpeed;
-    public float moveSpeed;
+    
     private Transform player;
     public float minWait;
     public float maxWait;
     private bool isSpawning;
+    private NavMeshAgent agent;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        agent = GetComponent<NavMeshAgent>();
+        agent.updateRotation = false;
+        agent.updateUpAxis = false;
+
         isSpawning = false;
-        player = GameObject.FindWithTag("Player").transform;
+
+        GameObject playerObj = GameObject.FindWithTag("Player");
+        if (playerObj != null)
+        {
+            player = playerObj.transform;
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (player == null)
+        {
+            return;
+        }
+
         if (isSpawning == false)
         {
-            if (player != null)
-            {
-                float timer = Random.Range(minWait, maxWait);
-                Invoke("shoot", timer);
-                isSpawning = true;
-            }
+            float timer = Random.Range(minWait, maxWait);
+            Invoke("shoot", timer);
+            isSpawning = true;
         }
-        
-        if (player != null)
+    
+        agent.SetDestination(player.position);
+
+        if (agent.velocity.sqrMagnitude > 0.01f)
         {
-            Vector2 dir = (player.position - transform.position).normalized;
-            transform.Translate(dir * moveSpeed * Time.deltaTime);
+            transform.up = -agent.velocity;
         }
+            
     }
 
     void shoot()
     {
+        if (player == null)
+        {
+            return;
+        }
+
         GameObject enemyBullet = Instantiate(EnemyBulletPrefab, transform.position, transform.rotation);
         Rigidbody2D enemyBulletrb = enemyBullet.GetComponent<Rigidbody2D>();
-
-        enemyBulletrb.AddForce(-transform.up * bulletSpeed, ForceMode2D.Impulse);
+        
+        Vector2 aimDir = (player.position - transform.position).normalized;
+        enemyBulletrb.AddForce(aimDir * bulletSpeed, ForceMode2D.Impulse);
+        enemyBullet.transform.up = aimDir;
 
         isSpawning = false;
     }

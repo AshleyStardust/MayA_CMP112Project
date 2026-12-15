@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6879267321453875654}
   - component: {fileID: 4744999837756561019}
+  - component: {fileID: 2360569940666381593}
   m_Layer: 0
   m_Name: explosionSmoke2_0
   m_TagString: Untagged
@@ -92,3 +93,16 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2360569940666381593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2956419027325611608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98e4539fa5d4f3f4b8d1782280af2083, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Explosion
+  lifeTime: 2

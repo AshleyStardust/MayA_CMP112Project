@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7100176443552599798}
   - component: {fileID: 7328829855870233849}
   - component: {fileID: 3992349068168818551}
+  - component: {fileID: -2752659564509708498}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
@@ -103,7 +104,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9188857764820486618}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -182,6 +183,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   EnemyBulletPrefab: {fileID: 7316908669071712360, guid: 17566d5644fcd7a4f94674a165241e3a, type: 3}
   bulletSpeed: 10
-  moveSpeed: 1
   minWait: 1
   maxWait: 3
+--- !u!195 &-2752659564509708498
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9188857764820486618}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 1
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 2
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 0.5
+  m_BaseOffset: 0.23
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public GameObject EnemyPrefab;
+    public GameObject[] EnemyPrefab = new GameObject[10];
     private bool isSpawning;
     public float minWait;
     public float maxWait;
@@ -31,9 +31,10 @@ public class EnemySpawner : MonoBehaviour
 
     void spawnEnemy()
     {
+        int randomEnemy = Random.Range(0, EnemyPrefab.Length);
         Vector2 randomPos = new Vector2(Random.Range(-5, 5), Random.Range(-5, 5));
         Quaternion randomRotation = Quaternion.Euler(0, 0, Random.Range(0, 360));
-        Instantiate(EnemyPrefab, randomPos, randomRotation);
+        Instantiate(EnemyPrefab[randomEnemy], randomPos, randomRotation);
         isSpawning = false;
     }
 }
