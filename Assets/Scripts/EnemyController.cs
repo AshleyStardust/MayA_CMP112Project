@@ -12,6 +12,9 @@ public class EnemyController : MonoBehaviour
     public float maxWait;
     private bool isSpawning;
     private NavMeshAgent agent;
+    public float slowMultiplier = 0.5f;
+    public float slowDuration = 3f;
+    private float slowTimer = 0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -49,7 +52,17 @@ public class EnemyController : MonoBehaviour
         {
             transform.up = -agent.velocity;
         }
-            
+
+        if (slowTimer > 0f)
+        {
+            slowTimer -= Time.deltaTime;
+
+            if (slowTimer <= 0f)
+            {
+                agent.speed = 1f;
+            }
+        }
+
     }
 
     void shoot()
@@ -67,5 +80,14 @@ public class EnemyController : MonoBehaviour
         enemyBullet.transform.up = aimDir;
 
         isSpawning = false;
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("OilSpill"))
+        {
+            agent.speed = agent.speed * slowMultiplier;
+            slowTimer = slowDuration;
+        }
     }
 }

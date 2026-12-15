@@ -7,9 +7,11 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer spriteRenderer;
 
     public Vector2 movement;
-    public float moveSpeed = 5f;
+    public float moveSpeed = 3f;
     public float bulletSpeed = 10f;
-
+    public float slowMultiplier = 0.5f;
+    public float slowDuration = 3f;
+    private float slowTimer = 0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -35,6 +37,17 @@ public class PlayerController : MonoBehaviour
         {
             Shoot();
         }
+
+        if (slowTimer > 0f)
+        {
+            slowTimer -= Time.deltaTime;
+
+            if(slowTimer <= 0f)
+            {
+                moveSpeed = 3f;
+            }
+        }
+
     }
     void Shoot()
     {
@@ -42,5 +55,14 @@ public class PlayerController : MonoBehaviour
         Rigidbody2D bulletrb = bullet.GetComponent<Rigidbody2D>();
 
         bulletrb.AddForce(-transform.up * bulletSpeed, ForceMode2D.Impulse);
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("OilSpill"))
+        {
+            moveSpeed = moveSpeed * slowMultiplier;
+            slowTimer = slowDuration;
+        }
     }
 }

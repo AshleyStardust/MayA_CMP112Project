@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: -6910861625360110438}
   m_Layer: 0
   m_Name: explosion3_0
-  m_TagString: Untagged
+  m_TagString: Explosion
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -105,4 +105,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98e4539fa5d4f3f4b8d1782280af2083, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Explosion
-  lifeTime: 2
+  explosionLifeTime: 2
+  oilSpillLifeTime: 10
+  OilSpillPrefab: {fileID: 5976852387747199804, guid: f49db66077425194dbcbba6523edc031, type: 3}

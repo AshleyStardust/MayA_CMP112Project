@@ -1,8 +1,10 @@
 using UnityEngine;
 
-public class Explosion : MonoBehaviour
+public class Prefabs : MonoBehaviour
 {
     public float lifeTime = 2f;
+    
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
