@@ -5,6 +5,10 @@ TagManager:
   serializedVersion: 3
   tags:
   - Enemy
+  - Barrel
+  - OilSpill
+  - Crate
+  - Explosion
   layers:
   - Default
   - TransparentFX

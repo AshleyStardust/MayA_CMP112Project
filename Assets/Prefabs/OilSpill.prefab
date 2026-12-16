@@ -149,7 +149,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5976852387747199804}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5a74e595b3728242a09d3f369fe22c3, type: 3}
+  m_Script: {fileID: 11500000, guid: 98e4539fa5d4f3f4b8d1782280af2083, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OilSpill
   lifeTime: 10

@@ -182,9 +182,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   EnemyBulletPrefab: {fileID: 7316908669071712360, guid: 17566d5644fcd7a4f94674a165241e3a, type: 3}
+  ShotPrefab: {fileID: 496887434035029090, guid: b579584beac319b40ae070586460c6fa, type: 3}
   bulletSpeed: 10
   minWait: 1
   maxWait: 3
+  slowMultiplier: 0.5
+  slowDuration: 3
 --- !u!195 &-2752659564509708498
 NavMeshAgent:
   m_ObjectHideFlags: 0

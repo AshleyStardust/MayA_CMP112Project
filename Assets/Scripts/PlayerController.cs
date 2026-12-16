@@ -4,7 +4,10 @@ public class PlayerController : MonoBehaviour
 {
     private Rigidbody2D rb;
     public GameObject PlayerBulletPrefab;
-    private SpriteRenderer spriteRenderer;
+    public Transform body;
+    public Transform gun;
+    public Transform firePoint;
+    public GameObject ShotPrefab;
 
     public Vector2 movement;
     public float moveSpeed = 3f;
@@ -15,9 +18,7 @@ public class PlayerController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-       
         rb = GetComponent<Rigidbody2D>();
-        spriteRenderer = rb.GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -30,12 +31,16 @@ public class PlayerController : MonoBehaviour
 
         if (movement != Vector2.zero)
         {
-            transform.up = -movement;
+            body.up = -movement;
         }
+
+        Vector2 mouseWorld = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Vector2 aimDir = (mouseWorld - (Vector2)gun.position).normalized;
+        gun.up = -aimDir;
 
         if (Input.GetMouseButtonDown(0))
         {
-            Shoot();
+            Shoot(aimDir);
         }
 
         if (slowTimer > 0f)
@@ -49,12 +54,17 @@ public class PlayerController : MonoBehaviour
         }
 
     }
-    void Shoot()
+    void Shoot(Vector2 direction)
     {
-        GameObject bullet = Instantiate(PlayerBulletPrefab, transform.position, transform.rotation);
+        
+        GameObject shot = Instantiate(ShotPrefab, firePoint.position, Quaternion.identity);
+        GameObject bullet = Instantiate(PlayerBulletPrefab, firePoint.position, Quaternion.identity);
+        bullet.transform.up = -direction;
+        shot.transform.up = direction;
+
         Rigidbody2D bulletrb = bullet.GetComponent<Rigidbody2D>();
 
-        bulletrb.AddForce(-transform.up * bulletSpeed, ForceMode2D.Impulse);
+        bulletrb.AddForce(direction * bulletSpeed, ForceMode2D.Impulse);
     }
 
     void OnTriggerEnter2D(Collider2D other)

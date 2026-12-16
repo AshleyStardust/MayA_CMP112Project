@@ -181,10 +181,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e195c027a60eea94cbf28aed9fea919f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
-  EnemyBulletPrefab: {fileID: 7316908669071712360, guid: 17566d5644fcd7a4f94674a165241e3a, type: 3}
+  EnemyBulletPrefab: {fileID: 8347889536866005520, guid: 221de956a9321f742b6b1b83c657926c, type: 3}
+  ShotPrefab: {fileID: 496887434035029090, guid: b579584beac319b40ae070586460c6fa, type: 3}
   bulletSpeed: 10
   minWait: 2
   maxWait: 5
+  slowMultiplier: 0.5
+  slowDuration: 3
 --- !u!195 &7932717079693782917
 NavMeshAgent:
   m_ObjectHideFlags: 0

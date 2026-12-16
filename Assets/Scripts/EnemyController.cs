@@ -5,6 +5,7 @@ using UnityEngine.AI;
 public class EnemyController : MonoBehaviour
 {
     public GameObject EnemyBulletPrefab;
+    public GameObject ShotPrefab;
     public float bulletSpeed;
     
     private Transform player;
@@ -36,6 +37,7 @@ public class EnemyController : MonoBehaviour
     {
         if (player == null)
         {
+            agent.velocity = Vector2.zero;
             return;
         }
 
@@ -73,9 +75,12 @@ public class EnemyController : MonoBehaviour
         }
 
         GameObject enemyBullet = Instantiate(EnemyBulletPrefab, transform.position, transform.rotation);
+        GameObject enemyShot = Instantiate(ShotPrefab, transform.position, transform.rotation);
         Rigidbody2D enemyBulletrb = enemyBullet.GetComponent<Rigidbody2D>();
         
         Vector2 aimDir = (player.position - transform.position).normalized;
+        enemyShot.transform.up = aimDir;
+
         enemyBulletrb.AddForce(aimDir * bulletSpeed, ForceMode2D.Impulse);
         enemyBullet.transform.up = aimDir;
 
