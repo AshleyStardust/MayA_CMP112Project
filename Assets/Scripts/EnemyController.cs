@@ -9,6 +9,7 @@ public class EnemyController : MonoBehaviour
     public float bulletSpeed;
     
     private Transform player;
+    public Transform firePoint;
     public float minWait;
     public float maxWait;
     private bool isSpawning;
@@ -74,13 +75,14 @@ public class EnemyController : MonoBehaviour
             return;
         }
 
-        GameObject enemyBullet = Instantiate(EnemyBulletPrefab, transform.position, transform.rotation);
-        GameObject enemyShot = Instantiate(ShotPrefab, transform.position, transform.rotation);
-        Rigidbody2D enemyBulletrb = enemyBullet.GetComponent<Rigidbody2D>();
+        GameObject enemyBullet = Instantiate(EnemyBulletPrefab, firePoint.position, Quaternion.identity);
+        GameObject enemyShot = Instantiate(ShotPrefab, firePoint.position, Quaternion.identity);
         
-        Vector2 aimDir = (player.position - transform.position).normalized;
+        Vector2 aimDir = ((Vector2)player.position - (Vector2)firePoint.position).normalized;
         enemyShot.transform.up = aimDir;
+        enemyBullet.transform.up = aimDir;
 
+        Rigidbody2D enemyBulletrb = enemyBullet.GetComponent<Rigidbody2D>();
         enemyBulletrb.AddForce(aimDir * bulletSpeed, ForceMode2D.Impulse);
         enemyBullet.transform.up = aimDir;
 

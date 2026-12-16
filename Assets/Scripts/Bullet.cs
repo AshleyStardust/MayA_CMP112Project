@@ -3,7 +3,6 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     public float lifeTime = 3f;
-    public GameObject[] ExplosionPrefab = new GameObject[10];
     public GameObject BarrelPrefab;
     public GameObject OilSpillPrefab;
 
@@ -22,11 +21,14 @@ public class Bullet : MonoBehaviour
     void OnCollisionEnter2D(Collision2D other)
     {
         Destroy(gameObject);
+
         if (other.gameObject.CompareTag("Enemy"))
         {
-            int randomExplosion = Random.Range(0, ExplosionPrefab.Length);
-            Destroy(other.gameObject);
-            Instantiate(ExplosionPrefab[randomExplosion], transform.position, transform.rotation);
+            EnemyHealth health = other.gameObject.GetComponentInParent<EnemyHealth>();
+            if (health != null)
+            {
+                health.TakeDamage(1);
+            }
         }
 
         if (other.gameObject.CompareTag("Barrel"))
