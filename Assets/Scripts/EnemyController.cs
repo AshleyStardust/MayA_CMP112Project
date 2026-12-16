@@ -6,17 +6,17 @@ public class EnemyController : MonoBehaviour
 {
     public GameObject EnemyBulletPrefab;
     public GameObject ShotPrefab;
-    public float bulletSpeed;
-    
+    private NavMeshAgent agent;
     private Transform player;
     public Transform firePoint;
     public float minWait;
     public float maxWait;
     private bool isSpawning;
-    private NavMeshAgent agent;
+    public float bulletSpeed;
     public float slowMultiplier = 0.5f;
     public float slowDuration = 3f;
     private float slowTimer = 0f;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -96,5 +96,6 @@ public class EnemyController : MonoBehaviour
             agent.speed = agent.speed * slowMultiplier;
             slowTimer = slowDuration;
         }
+
     }
 }

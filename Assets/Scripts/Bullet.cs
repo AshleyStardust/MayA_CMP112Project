@@ -3,9 +3,10 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     public float lifeTime = 3f;
-    public GameObject BarrelPrefab;
     public GameObject OilSpillPrefab;
-
+    public GameObject ExplosionPrefab;
+    public GameObject[] PickUpPrefab = new GameObject[4];
+    public int damage = 1;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,13 +22,15 @@ public class Bullet : MonoBehaviour
     void OnCollisionEnter2D(Collision2D other)
     {
         Destroy(gameObject);
-
+        
         if (other.gameObject.CompareTag("Enemy"))
         {
+            
             EnemyHealth health = other.gameObject.GetComponentInParent<EnemyHealth>();
+
             if (health != null)
             {
-                health.TakeDamage(1);
+                health.TakeDamage(damage);
             }
         }
 
@@ -35,6 +38,14 @@ public class Bullet : MonoBehaviour
         {
             Destroy(other.gameObject);
             Instantiate(OilSpillPrefab, transform.position, transform.rotation);
+        }
+
+        if (other.gameObject.CompareTag("Crate"))
+        {
+            Destroy(other.gameObject);
+            int randomPickUp = Random.Range(0, PickUpPrefab.Length);
+            Instantiate(ExplosionPrefab, transform.position, Quaternion.identity);
+            Instantiate(PickUpPrefab[randomPickUp], transform.position, Quaternion.identity);
         }
     }
 }

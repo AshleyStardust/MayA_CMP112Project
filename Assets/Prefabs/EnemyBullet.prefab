@@ -12,10 +12,10 @@ GameObject:
   - component: {fileID: 1896741295089638058}
   - component: {fileID: 4712337455287536830}
   - component: {fileID: 6544770152833832125}
-  - component: {fileID: -3108055262060546854}
+  - component: {fileID: 2504854649436955328}
   m_Layer: 0
   m_Name: EnemyBullet
-  m_TagString: Untagged
+  m_TagString: EnemyBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -152,14 +152,14 @@ CapsuleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.0625, y: 0.15625}
   m_Direction: 0
---- !u!114 &-3108055262060546854
+--- !u!114 &2504854649436955328
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -168,18 +168,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7316908669071712360}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f6a9b6136935814f848d29aec242fff, type: 3}
+  m_Script: {fileID: 11500000, guid: 98e4539fa5d4f3f4b8d1782280af2083, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
+  m_EditorClassIdentifier: Assembly-CSharp::Prefabs
   lifeTime: 3
-  ExplosionPrefab:
-  - {fileID: 5144096940311887020, guid: 8a8a48e7e3cff9d4c8e488bdbdf38eb8, type: 3}
-  - {fileID: 4552258891517241044, guid: 6606695859e83e64a8d95a790f7e1300, type: 3}
-  - {fileID: 1334295230785676218, guid: 0d239951552a6d14e9e943d6de7cc3c2, type: 3}
-  - {fileID: 340418634496603629, guid: 04a2aa2db4747684ca60d5855e4b6187, type: 3}
-  - {fileID: 5194646339059827608, guid: 18edc72c9a8d15340b02064c81d3ef49, type: 3}
-  - {fileID: 3955430366088312285, guid: f6a939fcc619a294da49e5b889eb5771, type: 3}
-  - {fileID: 2956419027325611608, guid: f92cf63f462d45c4ca214d3fd08eccf6, type: 3}
-  - {fileID: 7895047250980992392, guid: 94cc415d1f00393458e0734511665ff2, type: 3}
-  - {fileID: 7486396551012620521, guid: 506cc06759592a544b8ff401a3d78216, type: 3}
-  - {fileID: 4383415647104670910, guid: 175640c54b7e9eb479c486d926d88e10, type: 3}

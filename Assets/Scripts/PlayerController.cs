@@ -1,24 +1,33 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
     private Rigidbody2D rb;
     public GameObject PlayerBulletPrefab;
+    public GameObject BigBulletPrefab;
+    public GameObject ShotPrefab;
+    public GameObject[] ExplosionPrefab = new GameObject[10];
     public Transform body;
     public Transform gun;
     public Transform firePoint;
-    public GameObject ShotPrefab;
 
     public Vector2 movement;
     public float moveSpeed = 3f;
     public float bulletSpeed = 10f;
     public float slowMultiplier = 0.5f;
     public float slowDuration = 3f;
-    private float slowTimer = 0f;
+    public float powerUpDuration = 10f;
+    private float timer = 0f;
+    public float fastMultiplier = 2f;
+    public int BigBulletAmmo = 0;
+    public int maxHealth = 5;
+    private int currentHealth;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        currentHealth = maxHealth;
     }
 
     // Update is called once per frame
@@ -43,26 +52,52 @@ public class PlayerController : MonoBehaviour
             Shoot(aimDir);
         }
 
-        if (slowTimer > 0f)
+        if (timer > 0f)
         {
-            slowTimer -= Time.deltaTime;
+            timer -= Time.deltaTime;
 
-            if(slowTimer <= 0f)
+            if(timer <= 0f)
             {
                 moveSpeed = 3f;
             }
         }
+
+        if (currentHealth <= 0)
+        { 
+            int randomExplosion = Random.Range(0, ExplosionPrefab.Length);
+            Destroy(gameObject);
+            Instantiate(ExplosionPrefab[randomExplosion], transform.position, transform.rotation);
+            Scene thisScene = SceneManager.GetActiveScene();
+            SceneManager.LoadScene(thisScene.name);
+        }
     }
     void Shoot(Vector2 direction)
-    { 
+    {
         GameObject shot = Instantiate(ShotPrefab, firePoint.position, Quaternion.identity);
-        GameObject bullet = Instantiate(PlayerBulletPrefab, firePoint.position, Quaternion.identity);
-        bullet.transform.up = -direction;
         shot.transform.up = direction;
 
-        Rigidbody2D bulletrb = bullet.GetComponent<Rigidbody2D>();
+        if (BigBulletAmmo > 0)
+        {
+            GameObject bigBullet = Instantiate(BigBulletPrefab, firePoint.position, Quaternion.identity);
+            bigBullet.transform.up = direction;
 
-        bulletrb.AddForce(direction * bulletSpeed, ForceMode2D.Impulse);
+            Rigidbody2D bigBulletrb = bigBullet.GetComponent<Rigidbody2D>();
+
+            bigBulletrb.AddForce(direction * bulletSpeed, ForceMode2D.Impulse);
+
+            BigBulletAmmo -= 1;
+        }
+
+        else
+        {
+            GameObject bullet = Instantiate(PlayerBulletPrefab, firePoint.position, Quaternion.identity);
+            bullet.transform.up = direction;
+
+            Rigidbody2D bulletrb = bullet.GetComponent<Rigidbody2D>();
+
+            bulletrb.AddForce(direction * bulletSpeed, ForceMode2D.Impulse);
+        }
+        
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -70,7 +105,41 @@ public class PlayerController : MonoBehaviour
         if (other.gameObject.CompareTag("OilSpill"))
         {
             moveSpeed = moveSpeed * slowMultiplier;
-            slowTimer = slowDuration;
+            timer = slowDuration;
+        }
+
+        if (other.gameObject.CompareTag("SpeedUp"))
+        {
+            Destroy(other.gameObject);
+            moveSpeed = moveSpeed * fastMultiplier;
+            timer = powerUpDuration;
+        }
+        
+        if (other.gameObject.CompareTag("BulletUp"))
+        {
+            Destroy(other.gameObject);
+            BigBulletAmmo += 10;
+        }
+
+        if (other.gameObject.CompareTag("HealthUp"))
+        {
+            Destroy(other.gameObject);
+            maxHealth += 1;
+        }
+
+        if (other.gameObject.CompareTag("Heal"))
+        {
+            Destroy(other.gameObject);
+            if (currentHealth < maxHealth)
+            {
+                currentHealth += 1;
+            }
+        }
+
+        if (other.gameObject.CompareTag("EnemyBullet"))
+        {
+            Destroy(other.gameObject);
+            currentHealth -= 1;
         }
     }
 }
