@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1098239519724441923}
   - component: {fileID: 525535330678605162}
   - component: {fileID: -5894870604727608407}
-  - component: {fileID: -6280878361183244374}
+  - component: {fileID: 6764633153835944121}
   m_Layer: 0
   m_Name: EnemyBulletBig
   m_TagString: EnemyBullet
@@ -159,7 +159,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &-6280878361183244374
+--- !u!114 &6764633153835944121
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -168,7 +168,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 8347889536866005520}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98e4539fa5d4f3f4b8d1782280af2083, type: 3}
+  m_Script: {fileID: 11500000, guid: 0f6a9b6136935814f848d29aec242fff, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Prefabs
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBullet
+  damage: 3
   lifeTime: 3

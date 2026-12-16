@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class PlayerController : MonoBehaviour
 {
@@ -23,6 +24,10 @@ public class PlayerController : MonoBehaviour
     public int BigBulletAmmo = 0;
     public int maxHealth = 5;
     private int currentHealth;
+
+    public TextMeshProUGUI healthText;
+    public TextMeshProUGUI ammoText;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,6 +38,8 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        UpdateUI();
+        ammoText.gameObject.SetActive(BigBulletAmmo > 0);
         movement.x = Input.GetAxisRaw("Horizontal");
         movement.y = Input.GetAxisRaw("Vertical");
         movement.Normalize();
@@ -138,8 +145,17 @@ public class PlayerController : MonoBehaviour
 
         if (other.gameObject.CompareTag("EnemyBullet"))
         {
+            EnemyBullet bullet = other.gameObject.GetComponent<EnemyBullet>();
+            int damage = bullet.damage;
+
             Destroy(other.gameObject);
-            currentHealth -= 1;
+            currentHealth -= damage;
         }
+    }
+
+    void UpdateUI()
+    {
+        healthText.text = "Health: " + currentHealth + " / " + maxHealth;
+        ammoText.text = "Big Ammo: " + BigBulletAmmo;
     }
 }

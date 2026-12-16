@@ -185,12 +185,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   EnemyBulletPrefab: {fileID: 8347889536866005520, guid: 221de956a9321f742b6b1b83c657926c, type: 3}
   ShotPrefab: {fileID: 496887434035029090, guid: b579584beac319b40ae070586460c6fa, type: 3}
-  bulletSpeed: 10
   firePoint: {fileID: 2807104229602216101}
   minWait: 2
   maxWait: 5
+  bulletSpeed: 10
   slowMultiplier: 0.5
   slowDuration: 3
+  damage: 3
 --- !u!195 &-7314191200068092133
 NavMeshAgent:
   m_ObjectHideFlags: 0

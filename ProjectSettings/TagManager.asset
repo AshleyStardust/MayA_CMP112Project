@@ -9,6 +9,12 @@ TagManager:
   - OilSpill
   - Crate
   - Explosion
+  - Bullet
+  - SpeedUp
+  - BulletUp
+  - EnemyBullet
+  - Heal
+  - HealthUp
   layers:
   - Default
   - TransparentFX
