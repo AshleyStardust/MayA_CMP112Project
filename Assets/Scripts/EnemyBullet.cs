@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class EnemyBullet : MonoBehaviour
 {
@@ -25,6 +26,8 @@ public class EnemyBullet : MonoBehaviour
             int randomExplosion = Random.Range(0, ExplosionPrefab.Length);
             Destroy(other.gameObject);
             Instantiate(ExplosionPrefab[randomExplosion], transform.position, transform.rotation);
+            Scene thisScene = SceneManager.GetActiveScene();
+            SceneManager.LoadScene(thisScene.name);
         }
     }
 }

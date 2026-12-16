@@ -52,11 +52,9 @@ public class PlayerController : MonoBehaviour
                 moveSpeed = 3f;
             }
         }
-
     }
     void Shoot(Vector2 direction)
-    {
-        
+    { 
         GameObject shot = Instantiate(ShotPrefab, firePoint.position, Quaternion.identity);
         GameObject bullet = Instantiate(PlayerBulletPrefab, firePoint.position, Quaternion.identity);
         bullet.transform.up = -direction;
