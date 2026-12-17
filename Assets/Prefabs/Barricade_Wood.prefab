@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1424669435364571906}
   - component: {fileID: 4781618519593092320}
   - component: {fileID: -7881517611259464364}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Barricade_Wood
   m_TagString: Untagged
   m_Icon: {fileID: 0}

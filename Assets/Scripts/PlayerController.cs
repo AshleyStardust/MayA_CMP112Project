@@ -22,11 +22,12 @@ public class PlayerController : MonoBehaviour
     private float timer = 0f;
     public float fastMultiplier = 2f;
     public int BigBulletAmmo = 0;
-    public int maxHealth = 5;
+    private int maxHealth = 5;
     private int currentHealth;
-
+    private int score;
     public TextMeshProUGUI healthText;
     public TextMeshProUGUI ammoText;
+    public TextMeshProUGUI scoreText;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -152,10 +153,15 @@ public class PlayerController : MonoBehaviour
             currentHealth -= damage;
         }
     }
+    public void AddScore(int amount)
+    {
+        score += amount;
+    }
 
     void UpdateUI()
     {
-        healthText.text = "Health: " + currentHealth + " / " + maxHealth;
+        healthText.text = + currentHealth + " / " + maxHealth;
         ammoText.text = "Big Ammo: " + BigBulletAmmo;
+        scoreText.text = "Score: " + score;
     }
 }

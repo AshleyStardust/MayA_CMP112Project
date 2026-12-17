@@ -1,5 +1,4 @@
 using UnityEngine;
-
 public class PickUpSpawner : MonoBehaviour
 {
     public GameObject[] ObjectPrefab = new GameObject[3];
@@ -7,6 +6,10 @@ public class PickUpSpawner : MonoBehaviour
     public float minWait;
     public float maxWait;
     private GameObject player;
+    public float spawnCheckRadius = 0.5f;
+    public LayerMask blockedLayers;
+    public int maxSpawnAttempts = 10;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -17,23 +20,43 @@ public class PickUpSpawner : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (isSpawning == false)
+        if (isSpawning == true || player == null)
         {
-            if (player != null)
-            {
-                float timer = Random.Range(minWait, maxWait);
-                Invoke("spawnObject", timer);
-                isSpawning = true;
-            }
+            return;
         }
+
+        float timer = Random.Range(minWait, maxWait);
+        Invoke("spawnObject", timer);
+        isSpawning = true;     
     }
 
     void spawnObject()
     {
-        int randomObject = Random.Range(0, ObjectPrefab.Length);
-        Vector2 randomPos = new Vector2(Random.Range(-5, 5), Random.Range(-5, 5));
-        
-        Instantiate(ObjectPrefab[randomObject], randomPos, Quaternion.identity);
         isSpawning = false;
+
+        Vector2 spawnPos;
+        if (!FindSpawn(out spawnPos))
+        {
+            return;
+        }
+
+        int randomObject = Random.Range(0, ObjectPrefab.Length);
+        Instantiate(ObjectPrefab[randomObject], spawnPos, Quaternion.identity);
+    }
+
+    bool FindSpawn(out Vector2 position)
+    {
+        for (int i = 0; i < maxSpawnAttempts; i++)
+        {
+            Vector2 possibleSpawn = new Vector2(Random.Range(-5, 5), Random.Range(-5, 5));
+
+            if (Physics2D.OverlapCircle(possibleSpawn, spawnCheckRadius, blockedLayers) == null)
+            {
+                position = possibleSpawn;
+                return true;
+            }
+        }
+        position = Vector2.zero;
+        return false;
     }
 }

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2481289959758369229}
   - component: {fileID: 7151072319322245724}
   - component: {fileID: 8350173298592053761}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Barricade_Metal
   m_TagString: Untagged
   m_Icon: {fileID: 0}

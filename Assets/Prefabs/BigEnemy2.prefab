@@ -191,7 +191,6 @@ MonoBehaviour:
   bulletSpeed: 10
   slowMultiplier: 0.5
   slowDuration: 3
-  damage: 3
 --- !u!195 &7932717079693782917
 NavMeshAgent:
   m_ObjectHideFlags: 0

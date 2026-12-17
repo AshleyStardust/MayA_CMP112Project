@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5262168923522510726}
   - component: {fileID: 4427340778143471798}
   - component: {fileID: -6609521413664920066}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Tree_Green
   m_TagString: Untagged
   m_Icon: {fileID: 0}
