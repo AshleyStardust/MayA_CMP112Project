@@ -16,13 +16,18 @@ public class EnemyController : MonoBehaviour
     public float slowMultiplier = 0.5f;
     public float slowDuration = 3f;
     private float slowTimer = 0f;
-    
+
+    private AudioSource source;
+    public AudioClip[] bulletSound;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         agent.updateRotation = false;
         agent.updateUpAxis = false;
+
+        source = GetComponent<AudioSource>();
 
         isSpawning = false;
 
@@ -46,6 +51,7 @@ public class EnemyController : MonoBehaviour
         {
             float timer = Random.Range(minWait, maxWait);
             Invoke("shoot", timer);
+
             isSpawning = true;
         }
     
@@ -85,6 +91,10 @@ public class EnemyController : MonoBehaviour
         Rigidbody2D enemyBulletrb = enemyBullet.GetComponent<Rigidbody2D>();
         enemyBulletrb.AddForce(aimDir * bulletSpeed, ForceMode2D.Impulse);
         enemyBullet.transform.up = aimDir;
+
+        AudioClip clip = bulletSound[Random.Range(0, bulletSound.Length)];
+        source.clip = clip;
+        source.PlayOneShot(clip, 0.5f);
 
         isSpawning = false;
     }

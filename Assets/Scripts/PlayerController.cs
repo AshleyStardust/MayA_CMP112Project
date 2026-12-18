@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
     public GameObject PlayerBulletPrefab;
     public GameObject BigBulletPrefab;
     public GameObject ShotPrefab;
+    public GameObject bulletImage;
     public GameObject[] ExplosionPrefab = new GameObject[10];
     public Transform body;
     public Transform gun;
@@ -25,15 +26,23 @@ public class PlayerController : MonoBehaviour
     private int maxHealth = 5;
     private int currentHealth;
     private int score;
+
     public TextMeshProUGUI healthText;
     public TextMeshProUGUI ammoText;
     public TextMeshProUGUI scoreText;
 
+    private AudioSource source;
+    public AudioClip[] bulletSound;
+    public float lowPitchRange = 1f;
+    public float highPitchRange = 2f;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        source = GetComponent<AudioSource>();
         currentHealth = maxHealth;
+        bulletImage.SetActive(false);
     }
 
     // Update is called once per frame
@@ -57,6 +66,10 @@ public class PlayerController : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0))
         {
+            AudioClip clip = bulletSound[Random.Range(0, bulletSound.Length)];
+            source.clip = clip;
+            source.PlayOneShot(clip, 1.0f);
+            source.pitch = Random.Range(lowPitchRange, highPitchRange);
             Shoot(aimDir);
         }
 
@@ -68,6 +81,11 @@ public class PlayerController : MonoBehaviour
             {
                 moveSpeed = 3f;
             }
+        }
+
+        if (BigBulletAmmo <= 0)
+        {
+            bulletImage.SetActive(false);
         }
 
         if (currentHealth <= 0)
@@ -126,6 +144,7 @@ public class PlayerController : MonoBehaviour
         if (other.gameObject.CompareTag("BulletUp"))
         {
             Destroy(other.gameObject);
+            bulletImage.SetActive(true);
             BigBulletAmmo += 10;
         }
 
@@ -161,7 +180,7 @@ public class PlayerController : MonoBehaviour
     void UpdateUI()
     {
         healthText.text = + currentHealth + " / " + maxHealth;
-        ammoText.text = "Big Ammo: " + BigBulletAmmo;
+        ammoText.text = BigBulletAmmo.ToString();
         scoreText.text = "Score: " + score;
     }
 }
