@@ -3,16 +3,18 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     public GameObject[] EnemyPrefab = new GameObject[10];
+    private GameObject player;
+    public LayerMask blockedLayers;
+
     private bool isSpawning;
     public float minWait = 2f;
     public float maxWait = 4f;
     public float minWaitFastest = 0.3f;
     public float maxWaitFastest = 0.8f;
     public float rampUpAmount = 0.05f;
-    private GameObject player;
     public float spawnCheckRadius = 1f;
-    public LayerMask blockedLayers;
     public int maxSpawnAttempts = 10;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

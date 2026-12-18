@@ -3,8 +3,10 @@ public class EnemyHealth : MonoBehaviour
 {
     public int maxHealth = 1;
     private int currentHealth;
+
     public GameObject[] ExplosionPrefab = new GameObject[9];
     private GameObject player;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

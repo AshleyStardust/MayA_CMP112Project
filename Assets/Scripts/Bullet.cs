@@ -2,11 +2,13 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    public float lifeTime = 3f;
     public GameObject OilSpillPrefab;
     public GameObject ExplosionPrefab;
     public GameObject[] PickUpPrefab = new GameObject[4];
+
     public int damage = 1;
+    public float lifeTime = 3f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

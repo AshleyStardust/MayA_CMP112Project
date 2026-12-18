@@ -9,6 +9,10 @@ public class EnemyController : MonoBehaviour
     private NavMeshAgent agent;
     private Transform player;
     public Transform firePoint;
+
+    private AudioSource source;
+    public AudioClip[] bulletSound;
+
     public float minWait;
     public float maxWait;
     private bool isSpawning;
@@ -17,9 +21,6 @@ public class EnemyController : MonoBehaviour
     public float slowDuration = 3f;
     private float slowTimer = 0f;
 
-    private AudioSource source;
-    public AudioClip[] bulletSound;
-   
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

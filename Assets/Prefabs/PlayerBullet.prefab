@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7914365574689423088}
   - component: {fileID: 5436983071695979782}
   - component: {fileID: -7400298312640806234}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PlayerBullet
   m_TagString: Bullet
   m_Icon: {fileID: 0}
@@ -117,7 +117,7 @@ Rigidbody2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 264
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
@@ -138,7 +138,7 @@ CapsuleCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 264
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -171,7 +171,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf158248f420f6d408d9ea6d90a49131, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  lifeTime: 3
   OilSpillPrefab: {fileID: 5976852387747199804, guid: f49db66077425194dbcbba6523edc031, type: 3}
   ExplosionPrefab: {fileID: 4383415647104670910, guid: 175640c54b7e9eb479c486d926d88e10, type: 3}
   PickUpPrefab:
@@ -180,3 +179,4 @@ MonoBehaviour:
   - {fileID: 1113761376087994862, guid: d3e0dfa096b891246a1492d8bc9b5e97, type: 3}
   - {fileID: 3068329315503410248, guid: 7e5512ffeefec7944aea4dba42f28ca7, type: 3}
   damage: 1
+  lifeTime: 3

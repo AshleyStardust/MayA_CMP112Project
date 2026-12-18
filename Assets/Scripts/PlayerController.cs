@@ -15,6 +15,15 @@ public class PlayerController : MonoBehaviour
     public Transform firePoint;
     public GameObject gameOverPanel;
 
+    public TextMeshProUGUI healthText;
+    public TextMeshProUGUI ammoText;
+    public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI finalScoreText;
+
+    private AudioSource source;
+    public AudioClip[] bulletSound;
+    public AudioClip powerUpSound;
+
     public Vector2 movement;
     public float moveSpeed = 3f;
     public float bulletSpeed = 10f;
@@ -27,17 +36,6 @@ public class PlayerController : MonoBehaviour
     private int maxHealth = 5;
     private int currentHealth;
     private int score = 0;
-
-    public TextMeshProUGUI healthText;
-    public TextMeshProUGUI ammoText;
-    public TextMeshProUGUI scoreText;
-    public TextMeshProUGUI finalScoreText;
-
-    private AudioSource source;
-    public AudioClip[] bulletSound;
-    public AudioClip powerUpSound;
-    public float lowPitchRange = 1f;
-    public float highPitchRange = 2f;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -64,16 +62,16 @@ public class PlayerController : MonoBehaviour
             body.up = -movement;
         }
 
-        Vector2 mouseWorld = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Vector2 aimDir = (mouseWorld - (Vector2)gun.position).normalized;
-        gun.up = -aimDir;
+        Vector2 cursor = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Vector2 aimDirection = (cursor - (Vector2)gun.position).normalized;
+        gun.up = -aimDirection;
 
         if (Input.GetMouseButtonDown(0))
         {
             AudioClip clip = bulletSound[Random.Range(0, bulletSound.Length)];
             source.clip = clip;
             source.PlayOneShot(clip, 1.0f);
-            Shoot(aimDir);
+            Shoot(aimDirection);
         }
 
         if (timer > 0f)
@@ -102,6 +100,7 @@ public class PlayerController : MonoBehaviour
             Time.timeScale = 0f;
         }
     }
+
     void Shoot(Vector2 direction)
     {
         GameObject shot = Instantiate(ShotPrefab, firePoint.position, Quaternion.identity);
@@ -142,7 +141,11 @@ public class PlayerController : MonoBehaviour
         if (other.gameObject.CompareTag("SpeedUp"))
         {
             Destroy(other.gameObject);
-            moveSpeed = moveSpeed * fastMultiplier;
+            if (moveSpeed == 3f)
+            {
+                moveSpeed = moveSpeed * fastMultiplier;
+            }
+
             timer = powerUpDuration;
             source.PlayOneShot(powerUpSound, 0.75f);
             source.pitch = 1f;

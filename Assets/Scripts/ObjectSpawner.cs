@@ -2,12 +2,13 @@ using UnityEngine;
 public class PickUpSpawner : MonoBehaviour
 {
     public GameObject[] ObjectPrefab = new GameObject[3];
+    private GameObject player;
+    public LayerMask blockedLayers;
+
     private bool isSpawning;
     public float minWait;
     public float maxWait;
-    private GameObject player;
     public float spawnCheckRadius = 0.5f;
-    public LayerMask blockedLayers;
     public int maxSpawnAttempts = 10;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
