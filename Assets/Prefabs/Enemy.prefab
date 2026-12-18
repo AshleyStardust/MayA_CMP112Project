@@ -227,6 +227,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 85bef4d2ea0683941b41e02e699af43a, type: 3}
   - {fileID: 8300000, guid: 22e0c4913e0cbe047a918295070ee08b, type: 3}
   - {fileID: 8300000, guid: a3fe170034a633f4bb49d87b9e236e30, type: 3}
+  pitch: 2
 --- !u!195 &-2752659564509708498
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -272,7 +273,7 @@ MonoBehaviour:
   - {fileID: 2956419027325611608, guid: f92cf63f462d45c4ca214d3fd08eccf6, type: 3}
   - {fileID: 7895047250980992392, guid: 94cc415d1f00393458e0734511665ff2, type: 3}
   - {fileID: 7486396551012620521, guid: 506cc06759592a544b8ff401a3d78216, type: 3}
-  - {fileID: 4383415647104670910, guid: 175640c54b7e9eb479c486d926d88e10, type: 3}
+  explosionSound: {fileID: 8300000, guid: 12b7270776b0244449f0d1f1b416f09f, type: 3}
 --- !u!82 &3869498857730966493
 AudioSource:
   m_ObjectHideFlags: 0

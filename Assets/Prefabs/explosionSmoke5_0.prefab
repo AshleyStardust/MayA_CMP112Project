@@ -105,7 +105,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98e4539fa5d4f3f4b8d1782280af2083, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Explosion
-  explosionLifeTime: 2
-  oilSpillLifeTime: 10
-  ExplosionPrefab: {fileID: 0}
-  OilSpillPrefab: {fileID: 5976852387747199804, guid: f49db66077425194dbcbba6523edc031, type: 3}
+  lifeTime: 2

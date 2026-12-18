@@ -37,6 +37,7 @@ public class Bullet : MonoBehaviour
         if (other.gameObject.CompareTag("Barrel"))
         {
             Destroy(other.gameObject);
+            Instantiate(ExplosionPrefab, transform.position, Quaternion.identity);
             Instantiate(OilSpillPrefab, transform.position, transform.rotation);
         }
 

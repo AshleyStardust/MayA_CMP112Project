@@ -9,10 +9,11 @@ public class PlayerController : MonoBehaviour
     public GameObject BigBulletPrefab;
     public GameObject ShotPrefab;
     public GameObject bulletImage;
-    public GameObject[] ExplosionPrefab = new GameObject[10];
+    public GameObject[] ExplosionPrefab = new GameObject[9];
     public Transform body;
     public Transform gun;
     public Transform firePoint;
+    public GameObject gameOverPanel;
 
     public Vector2 movement;
     public float moveSpeed = 3f;
@@ -25,14 +26,16 @@ public class PlayerController : MonoBehaviour
     public int BigBulletAmmo = 0;
     private int maxHealth = 5;
     private int currentHealth;
-    private int score;
+    private int score = 0;
 
     public TextMeshProUGUI healthText;
     public TextMeshProUGUI ammoText;
     public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI finalScoreText;
 
     private AudioSource source;
     public AudioClip[] bulletSound;
+    public AudioClip powerUpSound;
     public float lowPitchRange = 1f;
     public float highPitchRange = 2f;
     
@@ -43,6 +46,7 @@ public class PlayerController : MonoBehaviour
         source = GetComponent<AudioSource>();
         currentHealth = maxHealth;
         bulletImage.SetActive(false);
+        gameOverPanel.SetActive(false);
     }
 
     // Update is called once per frame
@@ -69,7 +73,6 @@ public class PlayerController : MonoBehaviour
             AudioClip clip = bulletSound[Random.Range(0, bulletSound.Length)];
             source.clip = clip;
             source.PlayOneShot(clip, 1.0f);
-            source.pitch = Random.Range(lowPitchRange, highPitchRange);
             Shoot(aimDir);
         }
 
@@ -93,8 +96,10 @@ public class PlayerController : MonoBehaviour
             int randomExplosion = Random.Range(0, ExplosionPrefab.Length);
             Destroy(gameObject);
             Instantiate(ExplosionPrefab[randomExplosion], transform.position, transform.rotation);
-            Scene thisScene = SceneManager.GetActiveScene();
-            SceneManager.LoadScene(thisScene.name);
+
+            gameOverPanel.SetActive(true);
+            finalScoreText.text = "Final Score: " + score;
+            Time.timeScale = 0f;
         }
     }
     void Shoot(Vector2 direction)
@@ -139,6 +144,8 @@ public class PlayerController : MonoBehaviour
             Destroy(other.gameObject);
             moveSpeed = moveSpeed * fastMultiplier;
             timer = powerUpDuration;
+            source.PlayOneShot(powerUpSound, 0.75f);
+            source.pitch = 1f;
         }
         
         if (other.gameObject.CompareTag("BulletUp"))
@@ -146,12 +153,16 @@ public class PlayerController : MonoBehaviour
             Destroy(other.gameObject);
             bulletImage.SetActive(true);
             BigBulletAmmo += 10;
+            source.PlayOneShot(powerUpSound, 0.75f);
+            source.pitch = 1f;
         }
 
         if (other.gameObject.CompareTag("HealthUp"))
         {
             Destroy(other.gameObject);
             maxHealth += 1;
+            source.PlayOneShot(powerUpSound, 0.75f);
+            source.pitch = 1f;
         }
 
         if (other.gameObject.CompareTag("Heal"))
@@ -161,8 +172,13 @@ public class PlayerController : MonoBehaviour
             {
                 currentHealth += 1;
             }
+            source.PlayOneShot(powerUpSound, 0.75f);
+            source.pitch = 1f;
         }
+    }
 
+    void OnCollisionEnter2D(Collision2D other)
+    {
         if (other.gameObject.CompareTag("EnemyBullet"))
         {
             EnemyBullet bullet = other.gameObject.GetComponent<EnemyBullet>();
@@ -172,6 +188,7 @@ public class PlayerController : MonoBehaviour
             currentHealth -= damage;
         }
     }
+
     public void AddScore(int amount)
     {
         score += amount;
