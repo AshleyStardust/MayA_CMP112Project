@@ -1,29 +1,34 @@
 using UnityEngine;
+
+//Script is largely similar to the enemy spawner.
+//It picks an object at random from an array and spawns it at a random location on the map
+//spawnObject() and FindSpawn() ensure that the objects don't spawn on obstacles
+
 public class PickUpSpawner : MonoBehaviour
 {
+    //Game object variables
     public GameObject[] ObjectPrefab = new GameObject[3];
     private GameObject player;
     public LayerMask blockedLayers;
 
+    //All other spawner-specific variables
     private bool isSpawning;
     public float minWait;
     public float maxWait;
     public float spawnCheckRadius = 0.5f;
     public int maxSpawnAttempts = 10;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         isSpawning = false;
         player = GameObject.FindWithTag("Player");
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (isSpawning == true || player == null)
         {
-            return;
+            return; //Objects stop spawning when game is over
         }
 
         float timer = Random.Range(minWait, maxWait);

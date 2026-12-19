@@ -1,19 +1,12 @@
 using UnityEngine;
 
+//Simple script to ensure oil spill and explosion prefabs don't last forever
 public class Prefabs : MonoBehaviour
 {
     public float lifeTime = 2f;
     
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Destroy(gameObject, lifeTime);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

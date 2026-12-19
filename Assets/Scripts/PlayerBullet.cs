@@ -2,29 +2,25 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
+    //Game object variables
     public GameObject OilSpillPrefab;
     public GameObject ExplosionPrefab;
     public GameObject[] PickUpPrefab = new GameObject[4];
 
+    //Bullet-specific variables
     public int damage = 1;
     public float lifeTime = 3f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Destroy(gameObject, lifeTime);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Destroy(gameObject, lifeTime); //Ensures bullets don't exist forever after leaving the screen
     }
 
     void OnCollisionEnter2D(Collision2D other)
     {
-        Destroy(gameObject);
+        Destroy(gameObject); //Bullets are destroyed on collision with anything
         
+        //Deals correct damage to enemies on collision, using TakeDamage() from the EnemyHealth script
         if (other.gameObject.CompareTag("Enemy"))
         {
             
@@ -36,6 +32,7 @@ public class Bullet : MonoBehaviour
             }
         }
 
+        //Destroys barrel and spawns an oil spill at the same location
         if (other.gameObject.CompareTag("Barrel"))
         {
             Destroy(other.gameObject);
@@ -43,6 +40,7 @@ public class Bullet : MonoBehaviour
             Instantiate(OilSpillPrefab, transform.position, transform.rotation);
         }
 
+        //Destroys crate and spawns a random power-up at the same location
         if (other.gameObject.CompareTag("Crate"))
         {
             Destroy(other.gameObject);

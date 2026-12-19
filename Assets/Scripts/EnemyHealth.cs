@@ -1,25 +1,25 @@
 using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
+    //Simple script to allow us to assign different health values to different enemy types
     public int maxHealth = 1;
     private int currentHealth;
 
     public GameObject[] ExplosionPrefab = new GameObject[9];
     private GameObject player;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         currentHealth = maxHealth;
         player = GameObject.FindWithTag("Player");
     }
 
-    // Update is called once per frame
     void Update()
     {
         
     }
 
+    //Function for taking damage, called from the PlayerBullet script
     public void TakeDamage(int amount)
     {
         currentHealth -= amount;

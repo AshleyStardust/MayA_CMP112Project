@@ -1,21 +1,10 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+//Simple script to restart game once "Play again" button is clicked
+//Function is called from the restart button's OnClick() in the inspector
 public class UIManagement : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    { 
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void restart()
     {
         Time.timeScale = 1f;

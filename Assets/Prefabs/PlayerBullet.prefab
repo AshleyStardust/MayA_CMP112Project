@@ -178,5 +178,6 @@ MonoBehaviour:
   - {fileID: 5623663328934610880, guid: 44ab554a92f9b3240a6886133deb5733, type: 3}
   - {fileID: 1113761376087994862, guid: d3e0dfa096b891246a1492d8bc9b5e97, type: 3}
   - {fileID: 3068329315503410248, guid: 7e5512ffeefec7944aea4dba42f28ca7, type: 3}
+  crateSound: {fileID: 8300000, guid: 770557ffaefdd4c4b9c92d2e565328b0, type: 3}
   damage: 1
   lifeTime: 3
